@@ -11,14 +11,13 @@ def train():
     epsilon = c.EPSILON
     episode_rewards = []
 
-    # --- Set up the plot for live updating ---
-    plt.ion()  # Turn on interactive mode
+    plt.ion()   
     fig, ax = plt.subplots(figsize=(12, 6))
     ax.set_title("Performance: Moving Average of Rewards per Episode")
     ax.set_xlabel("Episode")
     ax.set_ylabel("Average Reward (Over 100 episodes)")
     ax.grid(True)
-    line, = ax.plot([], [], 'b-') # Create an empty line object to update
+    line, = ax.plot([], [], 'b-')  
 
     for episode in range(c.EPISODES):
         state, _ = env.reset()
@@ -49,7 +48,6 @@ def train():
 
         episode_rewards.append(total_reward)
 
-        # --- Update the plot periodically ---
         if episode % 100 == 0 and episode > 0:
             rewards_arr = np.array(episode_rewards)
             moving_avg = np.convolve(rewards_arr, np.ones(100)/100, mode='valid')
@@ -72,7 +70,6 @@ def train():
 
     env.close()
 
-    # --- Finalize and save the plot ---
     fig.savefig("performance_graph.png")
     print("\nTraining complete. Performance graph saved to performance_graph.png")
     plt.ioff()
@@ -88,7 +85,7 @@ def test(agent):
     discrete_state = env.get_discrete_state(state)
     done = False
     while not done:
-        action = agent.get_action(discrete_state, 0)  # Epsilon is 0 for testing
+        action = agent.get_action(discrete_state, 0)   
         new_state, _, terminated, truncated, _ = env.step(action)
         done = terminated or truncated
         discrete_state = env.get_discrete_state(new_state)
