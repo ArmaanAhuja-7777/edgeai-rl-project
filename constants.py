@@ -1,0 +1,14 @@
+# Q-learning parameters
+LEARNING_RATE = 0.1
+DISCOUNT = 0.95
+EPISODES = 10000
+SHOW_EVERY = 2000
+
+# Epsilon parameters for epsilon-greedy strategy
+EPSILON = 0.5
+START_EPSILON_DECAYING = 1
+END_EPSILON_DECAYING = EPISODES // 2
+EPSILON_DECAY_VALUE = EPSILON / (END_EPSILON_DECAYING - START_EPSILON_DECAYING)
+
+# Discretization of the continuous state space
+DISCRETE_OS_SIZE = [20, 20]
